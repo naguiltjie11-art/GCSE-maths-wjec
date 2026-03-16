@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GCSE Maths Revision Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0c1628;--ink2:#1e3056;--ink3:#2e4a80;
+  --gold:#e8a020;--gold-lt:#f5c35a;--gold-pale:#fdf3dc;
+  --green:#3a7d5a;--green-lt:#e8f4ee;
+  --red:#b84040;--red-lt:#fceaea;
+  --blue:#2a6099;--blue-lt:#e6f0fa;
+  --page:#f0ebe3;--surface:#fff;--surf2:#f8f5f0;
+  --border:rgba(12,22,40,.09);
+  --r:14px;--r-sm:8px;
+  --sh-sm:0 2px 8px rgba(12,22,40,.07);
+  --sh:0 6px 24px rgba(12,22,40,.10);
+  --sh-lg:0 16px 48px rgba(12,22,40,.14);
+  --sw:260px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;}
+
+/* SHELL */
+#shell{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+#sidebar{
+width:var(–sw);background:var(–ink);flex-shrink:0;
+display:flex;flex-direction:column;
+position:fixed;top:0;left:0;bottom:0;z-index:50;overflow-y:auto;
+}
+.sb-brand{padding:28px 24px 20px;border-bottom:1px solid rgba(255,255,255,.07);}
+.sb-icon{width:40px;height:40px;background:var(–gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px;}
+.sb-name{font-family:‘Lora’,serif;font-size:17px;font-weight:700;color:#fff;line-height:1.2;}
+.sb-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:3px;}
+.sb-sec{padding:20px 16px 8px;}
+.sb-sec-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);padding:0 8px;margin-bottom:6px;}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,.55);font-size:14px;font-weight:500;transition:all .18s;border:none;background:none;width:100%;text-align:left;}
+.nav-btn:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);}
+.nav-btn.active{background:rgba(232,160,32,.15);color:var(–gold-lt);}
+.nav-icon{font-size:16px;width:20px;text-align:center;}
+.sb-footer{margin-top:auto;padding:20px 24px;border-top:1px solid rgba(255,255,255,.07);}
+.sb-pct{font-family:‘Lora’,serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:2px;}
+.sb-plbl{font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;}
+.sb-bar{background:rgba(255,255,255,.1);border-radius:4px;height:6px;overflow:hidden;}
+.sb-fill{height:100%;background:var(–gold);border-radius:4px;transition:width .5s ease;}
+.sb-settings{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,.45);font-size:13px;font-weight:500;transition:all .18s;border:none;background:none;width:100%;text-align:left;margin-top:8px;}
+.sb-settings:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);}
+
+/* MAIN */
+#main{margin-left:var(–sw);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:var(–surface);border-bottom:1px solid var(–border);padding:18px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;}
+.topbar-title{font-family:‘Lora’,serif;font-size:22px;font-weight:700;}
+.topbar-date{font-size:13px;color:#8a9ab8;font-weight:500;}
+.content{padding:32px 36px;flex:1;}
+
+/* PAGES */
+.page{display:none;animation:fadeUp .22s ease both;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+
+/* CARD */
+.card{background:var(–surface);border-radius:var(–r);padding:24px;box-shadow:var(–sh-sm);border:1px solid var(–border);}
+.card-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;color:#8a9ab8;margin-bottom:6px;display:block;}
+.card-title{font-family:‘Lora’,serif;font-size:26px;font-weight:700;line-height:1.15;}
+
+/* STAT CARDS */
+.sc{border-radius:var(–r);padding:22px;position:relative;overflow:hidden;}
+.sc::after{content:’’;position:absolute;bottom:-16px;right:-16px;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.12);}
+.sc-navy{background:var(–ink);color:#fff;}
+.sc-gold{background:var(–gold);color:var(–ink);}
+.sc-green{background:var(–green);color:#fff;}
+.sc-red{background:var(–red);color:#fff;}
+.sc-val{font-family:‘Lora’,serif;font-size:38px;font-weight:700;line-height:1;margin-bottom:4px;}
+.sc-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;opacity:.75;}
+
+/* EXAM BANNER */
+.exam-banner{background:var(–ink);border-radius:var(–r);padding:28px 32px;color:#fff;display:flex;align-items:center;gap:32px;margin-bottom:24px;overflow:hidden;position:relative;}
+.exam-banner::before{content:’’;position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.03);}
+.eb-days{font-family:‘Lora’,serif;font-size:64px;font-weight:700;color:var(–gold);line-height:1;flex-shrink:0;}
+.eb-title{font-family:‘Lora’,serif;font-size:20px;font-weight:700;margin-bottom:4px;}
+.eb-sub{font-size:13px;color:rgba(255,255,255,.5);}
+.eb-pct{margin-left:auto;text-align:center;flex-shrink:0;}
+.eb-pct-val{font-family:‘Lora’,serif;font-size:32px;font-weight:700;color:var(–gold-lt);}
+.eb-pct-lbl{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;}
+
+/* TODAY CARD */
+.today-topic{font-family:‘Lora’,serif;font-size:30px;font-weight:700;color:var(–ink);margin:6px 0 8px;line-height:1.1;}
+.cat-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px;color:#fff;}
+.done-btn{display:inline-flex;align-items:center;gap:8px;background:var(–ink);color:#fff;border:none;border-radius:var(–r-sm);padding:12px 22px;font-family:‘Plus Jakarta Sans’,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+.done-btn:hover{background:var(–ink3);transform:translateY(-1px);box-shadow:var(–sh);}
+.done-btn.done{background:var(–green);}
+.done-btn.rest{background:#8a9ab8;cursor:default;}
+
+/* PROGRESS BAR */
+.prog-wrap{background:#e8e2d8;border-radius:6px;height:8px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(–gold),var(–gold-lt));border-radius:6px;transition:width .6s ease;}
+
+/* REVIEW PILLS */
+.rg{margin-bottom:20px;}
+.rg-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8a9ab8;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.rg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.pill-list{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{padding:5px 13px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid;}
+.p-this{background:var(–gold-pale);border-color:#e8c87a;color:var(–ink);}
+.p-1w{background:var(–green-lt);border-color:#9dcdb4;color:#2a5c41;}
+.p-1m{background:var(–red-lt);border-color:#e0aaaa;color:var(–red);}
+.p-3m{background:var(–blue-lt);border-color:#a8c8e8;color:var(–blue);}
+
+/* PLANNER TABLE */
+.wk-nav{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.wk-btn{width:36px;height:36px;border:1.5px solid var(–border);border-radius:8px;background:var(–surface);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(–ink);}
+.wk-btn:hover{border-color:var(–gold);color:var(–gold);}
+.wk-lbl{font-family:‘Lora’,serif;font-size:20px;font-weight:700;}
+.wk-range{font-size:13px;color:#8a9ab8;margin-left:4px;}
+table.ptable{width:100%;border-collapse:collapse;background:var(–surface);border-radius:var(–r);overflow:hidden;box-shadow:var(–sh-sm);border:1px solid var(–border);}
+table.ptable thead th{background:var(–ink);color:rgba(255,255,255,.6);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:14px 20px;text-align:left;}
+table.ptable tbody tr{border-bottom:1px solid var(–border);transition:background .15s;}
+table.ptable tbody tr:last-child{border-bottom:none;}
+table.ptable tbody tr:hover{background:var(–surf2);}
+table.ptable tbody tr.tr-today{background:var(–gold-pale);}
+table.ptable tbody tr.tr-sun{background:#f0f4f8;}
+table.ptable tbody tr.tr-sat{opacity:.45;}
+table.ptable tbody tr.tr-done{opacity:.55;}
+table.ptable td{padding:14px 20px;font-size:14px;}
+.td-day{font-weight:700;color:#8a9ab8;font-size:12px;width:80px;}
+.td-topic{font-weight:500;}
+.td-cat{color:#8a9ab8;font-size:12px;width:130px;}
+.td-date{color:#aab4c8;font-size:12px;width:110px;}
+.td-chk{width:50px;text-align:center;}
+.chk-btn{width:26px;height:26px;border-radius:50%;border:2px solid #d0ccc4;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .2s;}
+.chk-btn:hover{border-color:var(–green);}
+.chk-btn.on{background:var(–green);border-color:var(–green);}
+.chk-btn svg{display:none;}
+.chk-btn.on svg{display:block;}
+.today-badge{display:inline-block;background:var(–gold);color:var(–ink);font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:2px 7px;border-radius:10px;margin-left:8px;vertical-align:middle;}
+
+/* SUNDAY PAGE */
+.sun-hero{background:var(–ink);border-radius:var(–r);padding:32px 36px;color:#fff;margin-bottom:24px;}
+.sun-hero .sh-lbl{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.sun-hero .sh-title{font-family:‘Lora’,serif;font-size:30px;font-weight:700;margin-bottom:4px;}
+.sun-hero .sh-sub{font-size:14px;color:rgba(255,255,255,.5);}
+.sun-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+/* PROGRESS PAGE */
+.cat-card{background:var(–surface);border:1px solid var(–border);border-radius:var(–r);padding:22px 24px;margin-bottom:16px;}
+.cat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.cat-name{font-family:‘Lora’,serif;font-size:18px;font-weight:700;}
+.cat-cnt{font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(–surf2);color:#8a9ab8;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.chip{padding:4px 12px;border-radius:16px;font-size:12px;font-weight:500;border:1.5px solid var(–border);background:var(–surf2);color:#8a9ab8;}
+.chip.done{color:#fff;border-color:transparent;}
+.chip.soon{background:var(–gold-pale);border-color:#e8c87a;color:var(–ink2);}
+
+/* STREAK */
+.streak-card{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(–gold),var(–gold-lt));border-radius:var(–r);padding:20px 24px;}
+.str-icon{font-size:32px;}
+.str-val{font-family:‘Lora’,serif;font-size:34px;font-weight:700;color:var(–ink);line-height:1;}
+.str-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(12,22,40,.6);}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:center;justify-content:center;}
+.overlay.open{display:flex;animation:fadeIn .2s;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal{background:#fff;border-radius:20px;padding:36px;width:480px;max-width:95vw;box-shadow:var(–sh-lg);}
+.modal h2{font-family:‘Lora’,serif;font-size:22px;margin-bottom:6px;}
+.modal p{font-size:14px;color:#8a9ab8;margin-bottom:20px;}
+.flbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8a9ab8;margin-bottom:6px;margin-top:16px;display:block;}
+.finput{width:100%;padding:12px 14px;border:1.5px solid var(–border);border-radius:var(–r-sm);font-family:‘Plus Jakarta Sans’,sans-serif;font-size:15px;color:var(–ink);outline:none;transition:border .2s;}
+.finput:focus{border-color:var(–gold);}
+.modal-btns{display:flex;gap:10px;margin-top:24px;}
+.btn-primary{flex:1;background:var(–ink);color:#fff;border:none;border-radius:var(–r-sm);padding:13px;font-family:‘Plus Jakarta Sans’,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-primary:hover{background:var(–ink3);}
+.btn-ghost{padding:13px 20px;background:none;border:1.5px solid var(–border);border-radius:var(–r-sm);font-family:‘Plus Jakarta Sans’,sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:#8a9ab8;transition:all .2s;}
+.btn-ghost:hover{border-color:var(–ink);color:var(–ink);}
+
+.sec-heading{font-family:‘Lora’,serif;font-size:18px;font-weight:700;margin:24px 0 14px;}
+.divider{border:none;border-top:1px solid var(–border);margin:20px 0;}
+
+@media(max-width:960px){.g4{grid-template-columns:1fr 1fr;}}
+@media(max-width:700px){
+:root{–sw:0px;}
+#sidebar{transform:translateX(-260px);transition:transform .3s;width:260px;}
+#sidebar.open{transform:translateX(0);}
+#main{margin-left:0;}
+.content{padding:20px 16px;}
+.topbar{padding:14px 16px;}
+.g2,.g4{grid-template-columns:1fr;}
+.sun-grid{grid-template-columns:1fr;}
+.menu-toggle{display:flex!important;}
+}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:36px;height:36px;background:none;border:1.5px solid var(–border);border-radius:8px;cursor:pointer;font-size:18px;}
+</style>
+
+</head>
+<body>
+<div id="shell">
+
+<!-- SIDEBAR -->
+
+<aside id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-icon">📐</div>
+    <div class="sb-name">Maths Revision</div>
+    <div class="sb-sub">WJEC Eduqas · Higher Tier</div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-lbl">Navigation</div>
+    <button class="nav-btn active" onclick="showPage('dashboard',this)"><span class="nav-icon">🏠</span>Dashboard</button>
+    <button class="nav-btn" onclick="showPage('planner',this)"><span class="nav-icon">📅</span>Weekly Planner</button>
+    <button class="nav-btn" onclick="showPage('sunday',this)"><span class="nav-icon">🔄</span>Sunday Review</button>
+    <button class="nav-btn" onclick="showPage('progress',this)"><span class="nav-icon">📊</span>Progress</button>
+  </div>
+  <div class="sb-footer">
+    <div class="sb-pct" id="sb-pct">0%</div>
+    <div class="sb-plbl">Topics completed</div>
+    <div class="sb-bar"><div class="sb-fill" id="sb-fill" style="width:0%"></div></div>
+    <button class="sb-settings" onclick="openModal()">⚙ Settings &amp; Dates</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+
+<div id="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+    </div>
+    <div class="topbar-date" id="topbar-date"></div>
+  </div>
+
+  <div class="content">
+
+```
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div id="d-exam-banner"></div>
+  <div class="g4" style="margin-bottom:20px">
+    <div class="sc sc-navy"><div class="sc-val" id="s-done">0</div><div class="sc-lbl">Topics Done</div></div>
+    <div class="sc sc-gold"><div class="sc-val" id="s-total">0</div><div class="sc-lbl">Total Topics</div></div>
+    <div class="sc sc-green"><div class="sc-val" id="s-weeks">0</div><div class="sc-lbl">Weeks Studied</div></div>
+    <div class="sc sc-red"><div class="sc-val" id="s-streak">0</div><div class="sc-lbl">Day Streak 🔥</div></div>
+  </div>
+  <div class="g2" style="margin-bottom:20px">
+    <div id="d-today-card"></div>
+    <div class="card">
+      <span class="card-lbl">Overall Progress</span>
+      <div style="margin:10px 0 18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+          <span style="font-family:'Lora',serif;font-size:28px;font-weight:700" id="d-pct">0%</span>
+          <span style="font-size:13px;color:#8a9ab8" id="d-doneof">0 of 0 topics</span>
+        </div>
+        <div class="prog-wrap"><div class="prog-fill" id="d-progbar" style="width:0%"></div></div>
+      </div>
+      <div id="d-sun-preview"></div>
+    </div>
+  </div>
+  <div id="d-this-week"></div>
+</div>
+
+<!-- PLANNER -->
+<div id="page-planner" class="page">
+  <div class="wk-nav">
+    <button class="wk-btn" onclick="changeWeek(-1)">‹</button>
+    <button class="wk-btn" onclick="changeWeek(1)">›</button>
+    <span class="wk-lbl" id="wk-lbl">Week 1</span>
+    <span class="wk-range" id="wk-range"></span>
+    <button class="wk-btn" style="margin-left:auto;width:auto;padding:0 14px;font-size:12px;font-weight:700" onclick="goToThisWeek()">Today</button>
+  </div>
+  <table class="ptable">
+    <thead><tr><th>Day</th><th>Topic</th><th>Category</th><th>Date</th><th style="text-align:center">Done</th></tr></thead>
+    <tbody id="ptbody"></tbody>
+  </table>
+</div>
+
+<!-- SUNDAY -->
+<div id="page-sunday" class="page">
+  <div class="sun-hero">
+    <div class="sh-lbl">Spaced Repetition System</div>
+    <div class="sh-title">Super Sunday Review</div>
+    <div class="sh-sub">Four layers of review to lock topics into long-term memory</div>
+  </div>
+  <div id="sun-content"></div>
+</div>
+
+<!-- PROGRESS -->
+<div id="page-progress" class="page">
+  <div class="g2" style="margin-bottom:24px">
+    <div class="streak-card">
+      <div class="str-icon">🔥</div>
+      <div>
+        <div class="str-val" id="p-streak">0</div>
+        <div class="str-lbl">Day Streak</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-family:'Lora',serif;font-size:26px;font-weight:700" id="p-weeks">0</div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.6">Weeks</div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:13px;font-weight:600;color:#8a9ab8">Overall</span>
+        <span style="font-family:'Lora',serif;font-size:18px;font-weight:700" id="p-pct">0%</span>
+      </div>
+      <div class="prog-wrap" style="height:12px"><div class="prog-fill" id="p-progbar" style="width:0%"></div></div>
+      <div style="font-size:12px;color:#8a9ab8;margin-top:8px" id="p-count"></div>
+    </div>
+  </div>
+  <div id="p-cats"></div>
+</div>
+```
+
+  </div>
+</div>
+</div>
+
+<!-- MODAL -->
+
+<div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h2>Settings</h2>
+    <p>Set your revision start date and exam date to auto-generate your full schedule.</p>
+    <label class="flbl">Revision Start Date (choose a Monday)</label>
+    <input type="date" class="finput" id="inp-start"/>
+    <label class="flbl">Exam Date (optional)</label>
+    <input type="date" class="finput" id="inp-exam"/>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="saveSettings()">Save &amp; Generate</button>
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS=[
+  {cat:'Number',name:'Fractions'},{cat:'Number',name:'Fraction operations'},
+  {cat:'Number',name:'Decimals'},{cat:'Number',name:'Percentages'},
+  {cat:'Number',name:'Percentage change'},{cat:'Number',name:'Ratio'},
+  {cat:'Number',name:'Direct proportion'},{cat:'Number',name:'Inverse proportion'},
+  {cat:'Number',name:'Standard form'},{cat:'Number',name:'Indices'},
+  {cat:'Number',name:'Surds'},{cat:'Number',name:'Bounds'},
+  {cat:'Number',name:'HCF and LCM'},
+  {cat:'Algebra',name:'Simplifying expressions'},{cat:'Algebra',name:'Expanding brackets'},
+  {cat:'Algebra',name:'Factorising'},{cat:'Algebra',name:'Solving linear equations'},
+  {cat:'Algebra',name:'Rearranging formulae'},{cat:'Algebra',name:'Inequalities'},
+  {cat:'Algebra',name:'Sequences (nth term)'},{cat:'Algebra',name:'Quadratic expansion'},
+  {cat:'Algebra',name:'Factorising quadratics'},{cat:'Algebra',name:'Solving quadratics'},
+  {cat:'Algebra',name:'Simultaneous equations'},{cat:'Algebra',name:'Algebraic fractions'},
+  {cat:'Algebra',name:'Functions'},
+  {cat:'Graphs',name:'Coordinates'},{cat:'Graphs',name:'Linear graphs'},
+  {cat:'Graphs',name:'Gradient'},{cat:'Graphs',name:'Parallel lines'},
+  {cat:'Graphs',name:'Perpendicular lines'},{cat:'Graphs',name:'Quadratic graphs'},
+  {cat:'Graphs',name:'Cubic graphs'},{cat:'Graphs',name:'Reciprocal graphs'},
+  {cat:'Graphs',name:'Graph transformations'},
+  {cat:'Geometry',name:'Angle rules'},{cat:'Geometry',name:'Angles in polygons'},
+  {cat:'Geometry',name:'Constructions'},{cat:'Geometry',name:'Loci'},
+  {cat:'Geometry',name:'Transformations'},{cat:'Geometry',name:'Bearings'},
+  {cat:'Geometry',name:'Pythagoras'},{cat:'Geometry',name:'Trigonometry basics'},
+  {cat:'Geometry',name:'Trigonometry problem solving'},{cat:'Geometry',name:'Sine rule'},
+  {cat:'Geometry',name:'Cosine rule'},{cat:'Geometry',name:'Circle theorems'},
+  {cat:'Measure',name:'Perimeter'},{cat:'Measure',name:'Area'},
+  {cat:'Measure',name:'Area of circles'},{cat:'Measure',name:'Area of sectors'},
+  {cat:'Measure',name:'Surface area'},{cat:'Measure',name:'Volume'},
+  {cat:'Measure',name:'Volume of spheres and cones'},{cat:'Measure',name:'Similarity'},
+  {cat:'Measure',name:'Scale factors'},{cat:'Measure',name:'Compound measures'},
+  {cat:'Statistics',name:'Data collection'},{cat:'Statistics',name:'Sampling'},
+  {cat:'Statistics',name:'Averages'},{cat:'Statistics',name:'Frequency tables'},
+  {cat:'Statistics',name:'Histograms'},{cat:'Statistics',name:'Cumulative frequency'},
+  {cat:'Statistics',name:'Box plots'},
+  {cat:'Probability',name:'Basic probability'},{cat:'Probability',name:'Probability scales'},
+  {cat:'Probability',name:'Tree diagrams'},{cat:'Probability',name:'Venn diagrams'},
+  {cat:'Probability',name:'Conditional probability'},
+  {cat:'Higher Tier',name:'Proof'},{cat:'Higher Tier',name:'Algebraic proof'},
+  {cat:'Higher Tier',name:'Iteration methods'},{cat:'Higher Tier',name:'Transformations of graphs'},
+  {cat:'Higher Tier',name:'Equation of a circle'},{cat:'Higher Tier',name:'Velocity-time graphs'},
+  {cat:'Higher Tier',name:'Distance-time graphs'},{cat:'Higher Tier',name:'Direct and inverse graphs'},
+  {cat:'Higher Tier',name:'Growth and decay'},{cat:'Higher Tier',name:'Compound interest'},
+];
+
+const CAT_COLORS={
+  'Number':'#1e3056','Algebra':'#3a7d5a','Graphs':'#b84040',
+  'Geometry':'#7040a8','Measure':'#b07020','Statistics':'#2060a0',
+  'Probability':'#b02060','Higher Tier':'#0c1628'
+};
+
+let S={startDate:null,examDate:null,completed:{},streak:0};
+let curPage='dashboard', viewWeek=null;
+
+function load(){
+  const r=localStorage.getItem('gcse_v4');
+  if(r)try{S={...S,...JSON.parse(r)};}catch(e){}
+  if(!S.startDate){
+    const t=new Date(),dow=t.getDay();
+    t.setDate(t.getDate()-(dow===0?6:dow-1));
+    S.startDate=t.toISOString().split('T')[0];
+  }
+}
+function save(){localStorage.setItem('gcse_v4',JSON.stringify(S));}
+
+function today(){return new Date().toISOString().split('T')[0];}
+function todayOff(){return dateOff(today());}
+function dateOff(ds){
+  const s=new Date(S.startDate),d=new Date(ds);
+  return Math.round((d-s)/86400000);
+}
+function offDate(n){
+  const d=new Date(S.startDate);d.setDate(d.getDate()+n);
+  return d.toISOString().split('T')[0];
+}
+function fmtDate(ds){return new Date(ds).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+function countDone(){return Object.values(S.completed).filter(Boolean).length;}
+function weeksStudied(){return Math.max(1,Math.floor(todayOff()/7)+1);}
+
+function topicForOff(off){
+  const dow=off%7;
+  if(dow===5||dow===6)return null;
+  const slot=Math.floor(off/7)*5+dow;
+  return slot<TOPICS.length?TOPICS[slot]:null;
+}
+function weekTopics(wi){
+  const out=[];
+  for(let d=0;d<5;d++){const s=wi*5+d;if(s<TOPICS.length)out.push(TOPICS[s]);}
+  return out;
+}
+function sunReview(wi){
+  return{
+    thisWeek:weekTopics(wi),
+    oneWeek:wi>=1?weekTopics(wi-1):[],
+    oneMonth:wi>=4?weekTopics(wi-4):[],
+    threeMonth:wi>=13?weekTopics(wi-13):[],
+  };
+}
+
+function renderAll(){
+  const done=countDone(),total=TOPICS.length,pct=Math.round(done/total*100);
+  document.getElementById('sb-pct').textContent=pct+'%';
+  document.getElementById('sb-fill').style.width=pct+'%';
+  document.getElementById('topbar-date').textContent=
+    new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  renderDashboard();
+  if(curPage==='planner')renderPlanner();
+  if(curPage==='sunday')renderSunday();
+  if(curPage==='progress')renderProgress();
+}
+
+function renderDashboard(){
+  const done=countDone(),total=TOPICS.length,pct=Math.round(done/total*100);
+  const off=todayOff(),wi=Math.max(0,Math.floor(off/7));
+  document.getElementById('s-done').textContent=done;
+  document.getElementById('s-total').textContent=total;
+  document.getElementById('s-weeks').textContent=weeksStudied();
+  document.getElementById('s-streak').textContent=S.streak;
+  document.getElementById('d-pct').textContent=pct+'%';
+  document.getElementById('d-doneof').textContent=done+' of '+total+' topics';
+  document.getElementById('d-progbar').style.width=pct+'%';
+
+  // exam banner
+  const eb=document.getElementById('d-exam-banner');
+  if(S.examDate){
+    const t=new Date();t.setHours(0,0,0,0);
+    const e=new Date(S.examDate);e.setHours(0,0,0,0);
+    const days=Math.max(0,Math.round((e-t)/86400000));
+    eb.innerHTML=`<div class="exam-banner">
+      <div class="eb-days">${days}</div>
+      <div><div class="eb-title">Days Until Exam</div>
+      <div class="eb-sub">${new Date(S.examDate).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div></div>
+      <div class="eb-pct"><div class="eb-pct-val">${pct}%</div><div class="eb-pct-lbl">Complete</div></div>
+    </div>`;
+  } else eb.innerHTML='';
+
+  // today card
+  const tc=document.getElementById('d-today-card');
+  const dow=new Date(today()).getDay();
+  const dayName=new Date(today()).toLocaleDateString('en-GB',{weekday:'long'});
+  if(dow===6){
+    tc.innerHTML=`<div class="card"><span class="card-lbl">Today &middot; ${dayName}</span><div class="today-topic">Rest Day 🎉</div><p style="color:#8a9ab8;font-size:14px">No tasks today. Relax and recharge!</p></div>`;
+  } else if(dow===0){
+    const r=sunReview(wi);
+    tc.innerHTML=`<div class="card"><span class="card-lbl">Today &middot; Sunday</span>
+      <div class="today-topic">Review Day</div>
+      <div class="pill-list" style="margin-bottom:14px">${r.thisWeek.map(t=>`<span class="pill p-this">${t.name}</span>`).join('')||'<span style="color:#8a9ab8;font-size:13px">No topics yet</span>'}</div>
+      <button class="done-btn ${S.completed['sun_'+wi]?'done':''}" onclick="toggleSun(${wi})">${S.completed['sun_'+wi]?'✓ Review Done':'○ Mark Complete'}</button>
+    </div>`;
+  } else {
+    const topic=topicForOff(off);
+    const dk=today();
+    const isDone=!!S.completed[dk];
+    if(topic){
+      const col=CAT_COLORS[topic.cat]||'#0c1628';
+      tc.innerHTML=`<div class="card"><span class="card-lbl">Today &middot; ${dayName}</span>
+        <div class="today-topic">${topic.name}</div>
+        <span class="cat-badge" style="background:${col}">${topic.cat}</span><br>
+        <button class="done-btn ${isDone?'done':''}" onclick="toggleDay('${dk}')">${isDone?'✓ Completed!':'○ Mark Complete'}</button>
+      </div>`;
+    } else {
+      tc.innerHTML=`<div class="card"><span class="card-lbl">Today</span><div class="today-topic">All done! 🎓</div><p style="color:#8a9ab8;font-size:14px">All ${TOPICS.length} topics covered.</p></div>`;
+    }
+  }
+
+  // Sunday preview
+  const sp=document.getElementById('d-sun-preview');
+  if(dow!==0){
+    const nextWi=Math.floor((off+(7-(dow===0?7:dow)))/7);
+    const preview=weekTopics(nextWi);
+    if(preview.length){
+      sp.innerHTML=`<div style="margin-top:4px"><div class="card-lbl" style="margin-bottom:8px">This Sunday's 5 Topics</div>
+        <div class="pill-list">${preview.map(t=>`<span class="pill p-this">${t.name}</span>`).join('')}</div></div>`;
+    } else sp.innerHTML='';
+  } else sp.innerHTML='';
+
+  // This week
+  const tw=document.getElementById('d-this-week');
+  const thisWeekTopics=weekTopics(wi);
+  if(thisWeekTopics.length){
+    const days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+    tw.innerHTML=`<div class="card"><span class="card-lbl" style="margin-bottom:14px;display:block">This Week</span>
+      <div style="display:flex;flex-direction:column;gap:8px">
+      ${thisWeekTopics.map((t,i)=>{
+        const dOff=wi*7+i;
+        const dk=offDate(dOff);
+        const isToday=dk===today();
+        const isDone=!!S.completed[dk];
+        const col=CAT_COLORS[t.cat]||'#0c1628';
+        return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+          <div style="width:90px;font-size:12px;font-weight:700;color:#8a9ab8">${days[i]}${isToday?'<span class="today-badge">Today</span>':''}</div>
+          <div style="flex:1;font-size:14px;font-weight:500">${t.name}</div>
+          <div style="font-size:12px;padding:2px 8px;border-radius:10px;color:#fff;background:${col};flex-shrink:0">${t.cat}</div>
+          <button class="chk-btn ${isDone?'on':''}" onclick="toggleDay('${dk}')">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>`;
+      }).join('')}
+      </div></div>`;
+  } else tw.innerHTML='';
+}
+
+/* PLANNER */
+function renderPlanner(){
+  if(viewWeek===null)viewWeek=Math.max(0,Math.floor(todayOff()/7));
+  const totalW=Math.ceil(TOPICS.length/5);
+  document.getElementById('wk-lbl').textContent='Week '+(viewWeek+1);
+  const ws=offDate(viewWeek*7),we=offDate(viewWeek*7+6);
+  document.getElementById('wk-range').textContent=fmtDate(ws)+' – '+fmtDate(we);
+  const tbody=document.getElementById('ptbody');
+  tbody.innerHTML='';
+  const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const shortDays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  for(let d=0;d<7;d++){
+    const off=viewWeek*7+d;
+    const dk=offDate(off);
+    const isToday=dk===today();
+    const isSat=d===5,isSun=d===6;
+    const tr=document.createElement('tr');
+    if(isToday)tr.className='tr-today';
+    else if(isSun)tr.className='tr-sun';
+    else if(isSat)tr.className='tr-sat';
+
+    if(isSat){
+      tr.innerHTML=`<td class="td-day">${days[d]}</td><td class="td-topic" style="color:#8a9ab8">Rest Day</td><td></td><td class="td-date">${fmtDate(dk)}</td><td></td>`;
+    } else if(isSun){
+      const key='sun_'+viewWeek;
+      const done=!!S.completed[key];
+      if(done)tr.classList.add('tr-done');
+      tr.innerHTML=`<td class="td-day">${days[d]}</td>
+        <td class="td-topic">Weekly Review${isToday?'<span class="today-badge">Today</span>':''}</td>
+        <td class="td-cat">—</td>
+        <td class="td-date">${fmtDate(dk)}</td>
+        <td class="td-chk"><button class="chk-btn ${done?'on':''}" onclick="toggleSun(${viewWeek})">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </button></td>`;
+    } else {
+      const topic=topicForOff(off);
+      if(!topic){
+        tr.innerHTML=`<td class="td-day">${days[d]}</td><td class="td-topic" style="color:#8a9ab8;font-style:italic">—</td><td></td><td class="td-date">${fmtDate(dk)}</td><td></td>`;
+      } else {
+        const done=!!S.completed[dk];
+        if(done)tr.classList.add('tr-done');
+        const col=CAT_COLORS[topic.cat]||'#0c1628';
+        tr.innerHTML=`<td class="td-day">${days[d]}${isToday?'<span class="today-badge">Today</span>':''}</td>
+          <td class="td-topic">${topic.name}</td>
+          <td class="td-cat"><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;color:#fff;background:${col}">${topic.cat}</span></td>
+          <td class="td-date">${fmtDate(dk)}</td>
+          <td class="td-chk"><button class="chk-btn ${done?'on':''}" onclick="toggleDay('${dk}')">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          </button></td>`;
+      }
+    }
+    tbody.appendChild(tr);
+  }
+}
+
+function changeWeek(d){
+  const max=Math.ceil(TOPICS.length/5)-1;
+  viewWeek=Math.max(0,Math.min(max,viewWeek+d));
+  renderPlanner();
+}
+function goToThisWeek(){viewWeek=Math.max(0,Math.floor(todayOff()/7));renderPlanner();}
+
+/* SUNDAY */
+function renderSunday(){
+  const off=todayOff(),wi=Math.max(0,Math.floor(off/7));
+  const r=sunReview(wi);
+  const el=document.getElementById('sun-content');
+
+  function group(title,cls,dotColor,pills,pillClass){
+    if(!pills.length)return'';
+    return`<div class="card rg"><div class="rg-title"><span class="rg-dot" style="background:${dotColor}"></span>${title}</div>
+      <div class="pill-list">${pills.map(t=>`<span class="pill ${pillClass}">${t.name}</span>`).join('')}</div></div>`;
+  }
+
+  el.innerHTML=`<div class="sun-grid">
+    <div>
+      ${group('This Week\'s Topics','','var(--gold)','#e8c87a',r.thisWeek,'p-this')||'<div class="card"><div class="rg-title"><span class="rg-dot" style="background:var(--gold)"></span>This Week\'s Topics</div><p style="color:#8a9ab8;font-size:13px">No topics this week yet.</p></div>'}
+      ${group('Review from 1 Week Ago','','var(--green)','#9dcdb4',r.oneWeek,'p-1w')}
+    </div>
+    <div>
+      ${group('Review from 1 Month Ago','','var(--red)','#e0aaaa',r.oneMonth,'p-1m')}
+      ${group('Review from 3 Months Ago','','var(--blue)','#a8c8e8',r.threeMonth,'p-3m')}
+      ${(!r.oneWeek.length&&!r.oneMonth.length&&!r.threeMonth.length)?
+        `<div class="card" style="text-align:center;padding:32px 24px"><div style="font-size:36px;margin-bottom:10px">📚</div>
+        <div style="color:#8a9ab8;font-size:14px">As you complete more weeks, older topics will appear here for spaced repetition.</div></div>`:''}
+    </div>
+  </div>
+  <div style="margin-top:20px">
+    <button class="done-btn ${S.completed['sun_'+wi]?'done':''}" onclick="toggleSun(${wi})">
+      ${S.completed['sun_'+wi]?'✓ Review Complete':'○ Mark Review Complete'}
+    </button>
+  </div>`;
+}
+
+/* PROGRESS */
+function renderProgress(){
+  const done=countDone(),total=TOPICS.length,pct=Math.round(done/total*100);
+  document.getElementById('p-streak').textContent=S.streak;
+  document.getElementById('p-weeks').textContent=weeksStudied();
+  document.getElementById('p-pct').textContent=pct+'%';
+  document.getElementById('p-progbar').style.width=pct+'%';
+  document.getElementById('p-count').textContent=done+' of '+total+' topics completed';
+
+  const cats=[...new Set(TOPICS.map(t=>t.cat))];
+  const container=document.getElementById('p-cats');
+  container.innerHTML='';
+  cats.forEach(cat=>{
+    const catTopics=TOPICS.map((t,i)=>({...t,idx:i})).filter(t=>t.cat===cat);
+    const catDone=catTopics.filter(t=>{
+      const wi=Math.floor(t.idx/5),dow=t.idx%5;
+      return!!S.completed[offDate(wi*7+dow)];
+    }).length;
+    const col=CAT_COLORS[cat]||'#0c1628';
+    const pct2=Math.round(catDone/catTopics.length*100);
+    const div=document.createElement('div');
+    div.className='cat-card';
+    div.innerHTML=`<div class="cat-head">
+      <div class="cat-name" style="color:${col}">${cat}</div>
+      <div class="cat-cnt">${catDone}/${catTopics.length}</div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:${pct2}%;background:${col}"></div></div>
+    <div class="chips">
+      ${catTopics.map(t=>{
+        const wi=Math.floor(t.idx/5),dow=t.idx%5;
+        const dk=offDate(wi*7+dow);
+        const isDone=!!S.completed[dk];
+        const isSoon=!isDone&&wi*7+dow<=todayOff()+14;
+        return`<span class="chip ${isDone?'done':isSoon?'soon':''}" style="${isDone?'background:'+col+';border-color:'+col:''}">
+          ${isDone?'✓ ':''}${t.name}</span>`;
+      }).join('')}
+    </div>`;
+    container.appendChild(div);
+  });
+}
+
+/* INTERACTIONS */
+function toggleDay(dk){
+  S.completed[dk]=!S.completed[dk];
+  updateStreak();save();renderAll();
+}
+function toggleSun(wi){
+  const k='sun_'+wi;
+  S.completed[k]=!S.completed[k];
+  updateStreak();save();renderAll();
+}
+function updateStreak(){
+  let streak=0;
+  const d=new Date(today());
+  while(streak<365){
+    const ds=d.toISOString().split('T')[0];
+    const dow=d.getDay();
+    if(dow===6){d.setDate(d.getDate()-1);continue;}
+    const sunKey='sun_'+Math.max(0,Math.floor(dateOff(ds)/7));
+    if(S.completed[ds]||(dow===0&&S.completed[sunKey])){
+      streak++;d.setDate(d.getDate()-1);
+    } else break;
+  }
+  S.streak=streak;
+}
+
+function showPage(page,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(btn)btn.classList.add('active');
+  curPage=page;
+  const titles={dashboard:'Dashboard',planner:'Weekly Planner',sunday:'Sunday Review',progress:'Progress'};
+  document.getElementById('topbar-title').textContent=titles[page]||page;
+  if(page==='planner'){viewWeek=Math.max(0,Math.floor(todayOff()/7));renderPlanner();}
+  if(page==='sunday')renderSunday();
+  if(page==='progress')renderProgress();
+  if(page==='dashboard')renderDashboard();
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function openModal(){
+  if(S.startDate)document.getElementById('inp-start').value=S.startDate;
+  if(S.examDate)document.getElementById('inp-exam').value=S.examDate;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function saveSettings(){
+  const sd=document.getElementById('inp-start').value;
+  const ed=document.getElementById('inp-exam').value;
+  if(sd)S.startDate=sd;
+  if(ed)S.examDate=ed;else S.examDate=null;
+  save();closeModal();viewWeek=null;renderAll();
+}
+
+load();renderAll();
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+
+</body>
+</html>
